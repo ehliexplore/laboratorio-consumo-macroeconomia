@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratório de Consumo e Escolha Intertemporal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1ec;--panel:#fff;--ink:#231c1f;--mute:#6a5f63;--line:#ddd3cf;--acc:#7a2e3a;--accT:#fff;--c1:#2f5fc4;--c2:#b4561c;--c3:#2f7a4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171214;--panel:#211a1d;--ink:#efe7e9;--mute:#b2a3a8;--line:#3a2d32;--acc:#e48a9a;--accT:#171214;--c1:#8fb0ff;--c2:#ffa56b;--c3:#7fd69b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171214;--panel:#211a1d;--ink:#efe7e9;--mute:#b2a3a8;--line:#3a2d32;--acc:#e48a9a;--accT:#171214;--c1:#8fb0ff;--c2:#ffa56b;--c3:#7fd69b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{font:700 1.25rem Newsreader,Georgia,serif}
+nav{display:flex;gap:16px;font-size:.95rem}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--acc)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#theme{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;font-size:.9rem}
+.hero{padding:44px 0 20px}.hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:20ch}.hero p{max-width:62ch;color:var(--mute);font-size:1.1rem}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 16px;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.lab{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}nav{display:none}.ctl{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.ctl h3{font-size:1.02rem;margin:12px 0 4px}.ctl h3:first-child{margin-top:0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hint{font-size:.85rem;color:var(--mute);margin:6px 0 0}
+[hidden]{display:none!important}
+svg{width:100%;height:auto;display:block}
+.ax{stroke:var(--mute);stroke-width:1.5}.gr{stroke:var(--line);stroke-width:1}
+.cv{stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}.gh{stroke-width:2;stroke-dasharray:6 6;opacity:.45}.dsh{stroke-dasharray:3 6}
+.lbl{font:600 15px "Instrument Sans",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.tl{font-size:18px;font-weight:700}
+.hit{stroke:transparent;stroke-width:18;pointer-events:all;cursor:pointer;fill:none}
+.hr{fill:transparent;pointer-events:all;cursor:pointer}
+.pt{fill:var(--ink);stroke:var(--panel);stroke-width:2}.pn{font:700 14px "Instrument Sans";fill:var(--ink);pointer-events:none}
+.dim{opacity:.2}.on .cv{stroke-width:7}
+[data-id]{transition:opacity .2s}
+#cc{position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.88rem;background:var(--bg)}
+.lg i{width:18px;height:4px;border-radius:2px}.lg.on{border-color:var(--acc);background:var(--panel)}
+#tip{position:absolute;z-index:5;max-width:280px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:.86rem;line-height:1.45;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.stepper{display:flex;gap:8px;margin:12px 0}.stepper button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px}
+.stepper button[aria-pressed="true"]{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:600}
+#steps{margin:0;padding-left:20px}#steps li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.92rem;background:var(--bg)}
+section{padding:40px 0 8px}section>h2{font-size:1.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.grid .card h3{font-size:1.2rem}.grid p,.grid li{color:var(--mute);margin:.3em 0}.grid ul{padding-left:18px;margin:0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{font-family:Newsreader,Georgia,serif}.tw{overflow-x:auto}
+footer{padding:36px 0;color:var(--mute);font-size:.9rem}
+@media(max-width:560px){.wrap{padding:0 14px}.ctl{grid-template-columns:1fr!important}.card{padding:14px}.lbl{font-size:21px}.tl{font-size:24px}.pn{font-size:22px}.stepper{flex-direction:column}.hero{padding:28px 0 14px}.lg{font-size:.8rem}header .wrap{padding:10px 14px}.brand{font-size:1.05rem}#tip{max-width:230px}}
+@media(prefers-reduced-motion:reduce){[data-id]{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Laboratório de Consumo</span>
+<nav><a href="#lab">Simulador</a><a href="#teoria">Teoria</a><a href="#resumo">Resumo</a></nav>
+<button id="theme" aria-label="Alternar tema claro e escuro">Modo escuro</button></div></header>
+<main class="wrap">
+<div class="hero"><h1>Quanto consumir hoje, quanto poupar para amanhã</h1>
+<p>Da função consumo keynesiana à escolha intertemporal de Fisher e ao ciclo de vida de Modigliani. Mexa nos parâmetros e veja o consumo ótimo se mover.</p></div>
+<div class="tabs" role="group" aria-label="Modelo"><button data-t="ke">Função keynesiana</button><button data-t="fi">Escolha de Fisher</button><button data-t="ci">Ciclo de vida</button></div>
+<div class="lab" id="lab">
+<div class="card ctl"><div id="sl"></div><p class="hint" id="slh"></p></div>
+<div class="card" id="cc"><div class="legend" id="legend"></div><div id="tip" role="status" hidden></div>
+<svg id="svg" viewBox="0 0 600 420" role="img" aria-label="Gráfico do modelo de consumo selecionado"><g id="grid"></g><rect class="hr" data-k="bg" x="50" y="15" width="530" height="365" style="cursor:crosshair"/>
+<line class="ax" x1="50" y1="380" x2="580" y2="380"/><line class="ax" x1="50" y1="380" x2="50" y2="15"/>
+<rect class="hr" data-k="X" x="50" y="376" width="530" height="40"/><rect class="hr" data-k="Y" x="0" y="15" width="54" height="365"/>
+<text class="lbl" id="xl" x="580" y="408" text-anchor="end" fill="currentColor"></text><text class="lbl" id="yl" x="8" y="22" fill="currentColor"></text>
+<g id="dat"></g></svg>
+<div class="stepper" role="group" aria-label="Etapas"><button data-s="0"></button><button data-s="1"></button><button data-s="2"></button></div>
+<ol id="steps"></ol><div class="chips" id="chips"></div></div></div>
+
+<section id="teoria"><h2>O que você precisa saber</h2><div class="grid">
+<div class="card"><h3>Função keynesiana</h3><p>C = C₀ + cY, com 0 &lt; c &lt; 1. A PMgC é a inclinação; a PMeC = C₀/Y + c cai quando a renda sobe. Keynes também via os juros com papel secundário.</p></div>
+<div class="card"><h3>Enigma do consumo</h3><p>Dados de famílias e de curto prazo seguem Keynes, mas as séries longas de Kuznets (1869 a 1938) mostram PMeC estável. Fisher e Modigliani explicam a diferença.</p></div>
+<div class="card"><h3>Restrição intertemporal</h3><p>C₁ + C₂/(1+r) = Y₁ + Y₂/(1+r): o valor presente do consumo iguala o da renda. A inclinação no plano (C₁, C₂) é −(1+r), e o ponto (Y₁, Y₂) está sempre disponível.</p></div>
+<div class="card"><h3>Escolha ótima</h3><p>O consumidor escolhe a curva de indiferença mais alta que toca a restrição. Na tangência, TMS = 1 + r. As curvas são convexas: ele prefere suavizar o consumo.</p></div>
+<div class="card"><h3>Efeitos de uma alta dos juros</h3><ul><li>Substituição: C₂ fica mais barato, então C₁ cai e C₂ sobe.</li><li>Renda (para poupador): maior bem-estar, então C₁ e C₂ sobem.</li><li>C₂ sobe sempre; C₁ é ambíguo.</li></ul></div>
+<div class="card"><h3>Utilidade logarítmica</h3><p>Com U = ln C₁ + β ln C₂, a solução é C₁* = [Y₁ + Y₂/(1+r)]/(1+β) e C₂* = β(1+r)C₁*. O exemplo da aula (Y₁ = 450, Y₂ = 300, r = 25%, β = 0,5) dá C₁* = 460 e C₂* = 287,5.</p></div>
+<div class="card"><h3>Ciclo de vida</h3><p>Com T anos de vida, R de trabalho, riqueza W e renda Y: C = (W + RY)/T = αW + βY. Jovens poupam, idosos despoupam, e a riqueza crescente desloca a função de curto prazo e resolve o enigma.</p></div>
+<div class="card"><h3>Renda permanente</h3><p>Friedman (1957) propõe que o consumo depende da renda permanente, e não apenas da renda corrente, em linha com a visão de longo horizonte de Fisher.</p></div>
+</div></section>
+<section id="resumo"><h2>Resumo comparativo</h2><div class="tw"><table>
+<tr><th>Teoria</th><th>De que depende o consumo</th></tr>
+<tr><td>Keynes</td><td>Renda corrente disponível</td></tr>
+<tr><td>Fisher</td><td>Valor presente da renda de toda a vida e taxa de juros</td></tr>
+<tr><td>Modigliani</td><td>Renda e riqueza, com consumo suavizado ao longo da vida</td></tr></table></div></section>
+</main>
+<footer><div class="wrap">Material de estudo baseado nas aulas de Teoria Macroeconômica. Gráficos esquemáticos.</div></footer>
+<script>
+const $=id=>document.getElementById(id),S={tab:'ke',st:0};let M;
+const PM={ke:{C0:60,c:.7,Y:120},fi:{Y1:450,Y2:300,r:25,b:.5},ci:{T:50,R:30,W:100,Y:10}};
+const SL={ke:[['C0','Consumo autônomo C₀',20,120,10],['c','PMgC (c)',.5,.95,.05],['Y','Renda de referência Y',20,200,10]],
+fi:[['Y1','Renda do período 1 (Y₁)',200,600,10],['Y2','Renda do período 2 (Y₂)',100,400,10],['r','Juros reais r (%)',0,60,5],['b','Paciência β',.3,1,.1]],
+ci:[['T','Anos de vida restantes (T)',20,60,5],['R','Anos até a aposentadoria (R)',10,60,5],['W','Riqueza inicial (W)',0,300,20],['Y','Renda anual (Y)',5,20,1]]};
+const HT={ke:'Ajuste C₀, c e Y e veja a PMeC mudar.',fi:'Caso base tracejado: Y₁ = 450, Y₂ = 300, r = 25%, β = 0,5. Se mudar só r, o ponto S mostra o efeito substituição.',ci:'Valores em unidades monetárias por ano. A riqueza está em escala reduzida no gráfico.'};
+const root=document.documentElement;
+function theme(t){root.setAttribute('data-theme',t);$('theme').textContent=t==='dark'?'Modo claro':'Modo escuro';try{localStorage.setItem('t3',t)}catch(e){}}
+let t0;try{t0=localStorage.getItem('t3')}catch(e){}
+theme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('theme').onclick=()=>theme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+const sx=v=>50+(v-M.xr[0])/(M.xr[1]-M.xr[0])*530,sy=v=>380-(v-M.yr[0])/(M.yr[1]-M.yr[0])*365,n1=v=>v.toFixed(1);
+function seg(f,x0,x1,yr){const a=[x0,f(x0)],b=[x1,f(x1)],d=b[1]-a[1];let t0=0,t1=1;if(d){const p=(yr[0]-a[1])/d,q=(yr[1]-a[1])/d;t0=Math.max(0,Math.min(p,q));t1=Math.min(1,Math.max(p,q))}const g=t=>[a[0]+t*(b[0]-a[0]),a[1]+t*d];return[g(t0),g(t1)]}
+const lineF=(L,yr,xr)=>(id,col,f,lab,tip,o)=>{const[a,b]=seg(f,xr[0],xr[1],yr);L.push({id,col,a,b,lab,tip,...o})};
+function ke(){const{C0,c,Y}=PM.ke,st=S.st,xr=[0,200],yr=[0,200],L=[],ln=lineF(L,yr,xr),sr=x=>C0+c*x,lp=x=>(C0/100+c)*x;
+ ln('45','c3',x=>x,'C = Y',['Linha de 45°','Consumo igual à renda: poupança nula. Abaixo dela o consumidor poupa; acima, toma emprestado.'],{dsh:1});
+ ln('SR','c1',sr,'C = C₀ + cY',['Função consumo keynesiana (curto prazo)','Inclinação = PMgC = c, entre 0 e 1. O intercepto C₀ é o consumo com renda zero. A PMeC = C₀/Y + c diminui quando Y cresce.']);
+ if(st>=1)ln('LP','c2',lp,'Longo prazo',['Função consumo de longo prazo','Reta que sai da origem: PMeC constante e igual à PMgC (resultado de Kuznets para séries longas).']);
+ if(st>=2)ln('S2','c1',x=>1.5*C0+c*x,'C₀ maior',['Curto prazo com mais riqueza','Em Modigliani, o intercepto é αW: quando a riqueza cresce, a função de curto prazo sobe e o ponto Q fica sobre a reta de longo prazo.'],{gh:1});
+ const C=sr(Y),pt=[{n:'P',x:Y,y:C,tip:['Ponto P · renda de referência',`C = ${n1(C)}, PMeC = ${(C/Y).toFixed(2)}, PMgC = ${c}, poupança = ${n1(Y-C)}.`]}];
+ if(st>=2)pt.push({n:'Q',x:150,y:lp(150),tip:['Ponto Q · longo prazo','A função de curto prazo deslocada cruza a reta de longo prazo: a PMeC não cai quando a renda e a riqueza crescem juntas.']});
+ return{xr,yr,xl:'Y (renda disponível)',yl:'C (consumo)',L,P:pt,stg:['Curto prazo','Longo prazo','Riqueza crescente'],
+ steps:[`Função keynesiana: C = ${C0} + ${c}Y. Em Y = ${Y}, PMeC = ${(C/Y).toFixed(2)}, e ela cai quando a renda sobe porque C₀/Y diminui.`,'As séries longas mostram PMeC estável: o consumo é proporcional à renda. Esse é o enigma do consumo.','Com riqueza crescente, o intercepto de curto prazo sobe e as funções de curto prazo traçam a reta de longo prazo (ponto Q).'].slice(0,st+1),
+ leg:[['c1','SR','curto prazo (Keynes)'],['c2','LP','longo prazo'],['c3','45','linha de 45°']].filter(a=>a[1]!=='LP'||st>=1),
+ chips:[['PMgC',c],['PMeC em Y',(C/Y).toFixed(2)],['Poupança',n1(Y-C)],...(st>=1?[['PMeC de longo prazo',(C0/100+c).toFixed(2)]]:[])],
+ ax:[['Eixo horizontal: renda disponível','Renda após impostos.'],['Eixo vertical: consumo','Gasto das famílias em bens e serviços.']],
+ bg:(x,y)=>['Leitura aproximada',`Y ≈ ${n1(x)}, C ≈ ${n1(y)}. ${y>x?'Acima da linha de 45°: consumo maior que a renda (poupança negativa).':'Abaixo da linha de 45°: o consumidor poupa.'}`]}}
+const sol=(Y1,Y2,r,b)=>{const R=1+r/100,vp=Y1+Y2/R,c1=vp/(1+b),c2=b*R*c1;return{R,vp,c1,c2,u:Math.log(c1)+b*Math.log(c2)}};
+function fi(){const{Y1,Y2,r,b}=PM.fi,st=S.st,xr=[0,1000],yr=[0,1400],L=[],ln=lineF(L,yr,xr),o=sol(Y1,Y2,r,b),B=sol(450,300,25,.5),ch=Y1!==450||Y2!==300||r!==25||b!==.5;
+ const ic=(u,bb)=>{const p=[];for(let x=30;x<=1000;x+=10){const y=Math.exp((u-Math.log(x))/bb);if(y<=1400)p.push([x,y])}return p};
+ const bud=(a,Rr,B2)=>x=>a*Rr+B2-Rr*x;
+ if(st>=2&&ch){ln('B0','c1',bud(450,1.25,300),'',['R.O. do caso base','Restrição orçamentária inicial (Y₁ = 450, Y₂ = 300, r = 25%).'],{gh:1});L.push({id:'I0',col:'c2',path:ic(B.u,.5),tip:['Curva de indiferença do caso base','Nível de utilidade do ótimo inicial.'],gh:1})}
+ ln('B','c1',bud(Y1,o.R,Y2),'R.O.',['Restrição orçamentária intertemporal',`C₁ + C₂/(1+r) = Y₁ + Y₂/(1+r). Inclinação −(1+r) = −${o.R.toFixed(2)}. Os interceptos são C₂ = ${n1(Y1*o.R+Y2)} e C₁ = ${n1(o.vp)}.`]);
+ if(st>=1)L.push({id:'I',col:'c2',path:ic(o.u,b),lp:[o.c1*1.5,Math.exp((o.u-Math.log(o.c1*1.5))/b)],lab:'CI',tip:['Curva de indiferença mais alta possível','Combinações (C₁, C₂) que dão a mesma satisfação. É convexa: TMS decrescente, o consumidor prefere consumo suavizado.']});
+ const pt=[{n:'A',x:Y1,y:Y2,tip:['Ponto A · sem poupar nem emprestar','C₁ = Y₁ e C₂ = Y₂: sempre disponível, qualquer que seja r.']}];
+ if(st>=1)pt.push({n:'O',x:o.c1,y:o.c2,tip:['Ponto O · ótimo',`Tangência: TMS = 1 + r = ${o.R.toFixed(2)}. C₁* = ${n1(o.c1)} e C₂* = ${n1(o.c2)}.`]});
+ if(st>=2&&ch){pt.push({n:'O₀',x:B.c1,y:B.c2,tip:['Ponto O₀ · ótimo do caso base','C₁* = 460 e C₂* = 287,5.']});
+  if(Y1===450&&Y2===300&&b===.5){const R2=o.R,c1s=Math.exp((B.u-b*Math.log(b*R2))/(1+b));pt.push({n:'S',x:c1s,y:b*R2*c1s,tip:['Ponto S · efeito substituição','Escolha com os novos preços relativos, mantendo a utilidade inicial. De O₀ até S é o efeito substituição; de S até O é o efeito renda.']})}}
+ const S1=Y1-o.c1;
+ return{xr,yr,xl:'C₁ (consumo jovem)',yl:'C₂ (consumo velho)',L,P:pt,stg:['Restrição','Escolha ótima','Mudar parâmetros'],
+ steps:[`A restrição liga C₂ = ${n1(Y1*o.R+Y2)} (C₁ = 0) a C₁ = ${n1(o.vp)} (C₂ = 0). Inclinação −(1+r) = −${o.R.toFixed(2)}. O ponto A é Y₁ e Y₂.`,`O ótimo é a tangência com a curva de indiferença mais alta: TMS = 1+r. Com utilidade log, C₁* = valor presente/(1+β) = ${n1(o.c1)} e C₂* = β(1+r)C₁* = ${n1(o.c2)}.`,'Mude r, Y₁, Y₂ ou β e compare com o caso base tracejado. Só com r diferente, S separa o efeito substituição do efeito renda.'].slice(0,st+1),
+ leg:[['c1','B','restrição orçamentária'],['c2','I','curva de indiferença']].filter(a=>a[1]!=='I'||st>=1),
+ chips:[['C₁*',n1(o.c1)],['C₂*',n1(o.c2)],[S1>=0?'Poupança':'Empréstimo',n1(Math.abs(S1))],['Valor presente da renda',n1(o.vp)],['TMS = 1+r',o.R.toFixed(2)]],
+ ax:[['Eixo horizontal: consumo no período 1','Consumo quando jovem.'],['Eixo vertical: consumo no período 2','Consumo quando velho.']],
+ bg:(x,y)=>['Leitura aproximada',`C₁ ≈ ${n1(x)}, C₂ ≈ ${n1(y)}. ${y>Y1*o.R+Y2-o.R*x?'Fora da restrição: combinação inviável.':'Dentro da restrição: viável, mas pode haver ponto melhor.'}`]}}
+function ci(){const{T,W,Y}=PM.ci,R=Math.min(PM.ci.R,T),st=S.st,C=(W+R*Y)/T,pk=W+(Y-C)*R,f=Y*1.15/Math.max(pk,1),xr=[0,T],yr=[0,Y*1.3],L=[];
+ L.push({id:'Y',col:'c1',path:[[0,Y],[R,Y],[R,0],[T,0]],lp:[R/2,Y],lab:'Renda',tip:['Renda ao longo da vida',`Y = ${Y} por ano até a aposentadoria (R = ${R} anos); depois, zero.`]});
+ L.push({id:'C',col:'c2',path:[[0,C],[T,C]],lp:[T*.75,C],lab:'Consumo',tip:['Consumo suavizado',`C = (W + RY)/T = ${n1(C)} por ano: o consumidor mantém o padrão de vida constante.`]});
+ if(st>=1)L.push({id:'W',col:'c3',path:[[0,W*f],[R,pk*f],[T,0]],lp:[R,pk*f],lab:'Riqueza',tip:['Trajetória da riqueza (escala reduzida)',`Cresce até ${n1(pk)} na aposentadoria (jovens poupam) e se esgota em T (idosos despoupam).`]});
+ const pt=st>=1?[{n:'R',x:R,y:pk*f,tip:['Aposentadoria',`Pico de riqueza: ${n1(pk)}. A partir daqui o consumidor despoupa ${n1(C)} por ano.`]}]:[];
+ return{xr,yr,xl:'Anos de vida restantes',yl:'Valores por ano',L,P:pt,stg:['Renda e consumo','Riqueza','Função agregada'],
+ steps:[`A renda cai a zero na aposentadoria, mas o consumidor quer manter o padrão: C = (W + RY)/T = ${n1(C)}.`,'Para isso, poupa enquanto trabalha e despoupa depois: a riqueza sobe até a aposentadoria e se esgota ao fim da vida.',`Em forma agregada, C = αW + βY, com α = 1/T = ${(1/T).toFixed(3)} e β = R/T = ${(R/T).toFixed(2)}. A riqueza crescente desloca a função de curto prazo.`].slice(0,st+1),
+ leg:[['c1','Y','renda'],['c2','C','consumo constante'],['c3','W','riqueza']].filter(a=>a[1]!=='W'||st>=1),
+ chips:[['Consumo anual',n1(C)],['Poupança enquanto trabalha',n1(Y-C)],['α = 1/T',(1/T).toFixed(3)],['β = R/T',(R/T).toFixed(2)]],
+ ax:[['Eixo horizontal: tempo','Anos desde o início do período analisado, até o fim da vida (T).'],['Eixo vertical: valores anuais','Renda e consumo por ano; a riqueza é plotada em escala reduzida.']],
+ bg:(x,y)=>['Leitura aproximada',`Ano ≈ ${n1(x)}. ${x<R?'Fase de trabalho: renda maior que consumo, o consumidor poupa.':'Aposentado: sem renda, o consumo vem da riqueza acumulada.'}`]}}
+function build(){$('sl').innerHTML=SL[S.tab].map(([k,t,a,b,s])=>`<h3>${t}: <output>${PM[S.tab][k]}</output></h3><input type="range" min="${a}" max="${b}" step="${s}" value="${PM[S.tab][k]}" data-k="${k}" aria-label="${t}">`).join('');$('slh').textContent=HT[S.tab];
+ $('sl').querySelectorAll('input').forEach(i=>i.oninput=()=>{PM[S.tab][i.dataset.k]=+i.value;i.previousElementSibling.querySelector('output').textContent=i.value;render()})}
+function render(){
+ M=({ke,fi,ci})[S.tab]();
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
+ document.querySelectorAll('.stepper button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.s===S.st);b.textContent=M.stg[+b.dataset.s]});
+ $('xl').textContent=M.xl;$('yl').textContent=M.yl;
+ let g='';for(let i=0;i<=4;i++){const x=50+i*132.5,y=380-i*91.25;g+=`<line class="gr" x1="${x}" y1="15" x2="${x}" y2="380"/><line class="gr" x1="50" y1="${y}" x2="580" y2="${y}"/>`}$('grid').innerHTML=g;
+ const cl=(v,a,b)=>Math.min(b,Math.max(a,v));let h='';
+ M.L.forEach((l,i)=>{let el,lx,ly;
+  if(l.path){const s=l.path.map(p=>sx(p[0])+','+sy(p[1])).join(' ');el=`<polyline class="cv${l.gh?' gh':''}" stroke="var(--${l.col})" points="${s}"/><polyline class="hit" data-k="L${i}" points="${s}"/>`;const p=l.lp||l.path[Math.floor(l.path.length/2)];lx=sx(p[0]);ly=sy(p[1])}
+  else{const x1=sx(l.a[0]),y1=sy(l.a[1]),x2=sx(l.b[0]),y2=sy(l.b[1]);el=`<line class="cv${l.gh?' gh':''}${l.dsh?' dsh':''}" stroke="var(--${l.col})" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line class="hit" data-k="L${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;lx=x1+(x2-x1)*.85;ly=y1+(y2-y1)*.85}
+  h+=`<g data-id="${l.id}">${el}`+(l.lab&&!l.gh?`<text class="lbl tl" style="fill:var(--${l.col})" x="${cl(lx+8,56,470)}" y="${cl(ly-8,34,372)}">${l.lab}</text>`:'')+'</g>'});
+ M.P.forEach((p,i)=>{const x=sx(p.x),y=sy(p.y);h+=`<circle class="pt" cx="${x}" cy="${y}" r="6"/><text class="pn" x="${x+9}" y="${y+20}">${p.n}</text><circle class="hr" data-k="P${i}" cx="${x}" cy="${y}" r="16"/>`});
+ $('dat').innerHTML=h;
+ $('legend').innerHTML=M.leg.map(([c,id,t])=>`<span class="lg" data-id="${id}"><i style="background:var(--${c})"></i>${t}</span>`).join('')+'<span class="hint" style="margin:0;align-self:center">Tracejada: referência. Passe o mouse sobre os elementos.</span>';
+ $('steps').innerHTML=M.steps.map(t=>`<li>${t}</li>`).join('');
+ $('chips').innerHTML=M.chips.map(([a,b])=>`<span class="chip">${a}: <b>${b}</b></span>`).join('')}
+function focus(id){document.querySelectorAll('#dat [data-id]').forEach(e=>e.classList.toggle('dim',!!id&&e.dataset.id!==id));document.querySelectorAll('.lg').forEach(l=>l.classList.toggle('on',l.dataset.id===id))}
+function hide(){$('tip').hidden=true;focus(null)}
+function hover(e){const el=e.target.closest&&e.target.closest('[data-k]');if(!el||!M)return hide();const k=el.dataset.k;let r,id=null;
+ if(k[0]==='L'){const l=M.L[+k.slice(1)];r=l.tip;id=l.id}else if(k[0]==='P')r=M.P[+k.slice(1)].tip;else if(k==='X')r=M.ax[0];else if(k==='Y')r=M.ax[1];
+ else{const sv=$('svg'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());r=M.bg(M.xr[0]+(q.x-50)/530*(M.xr[1]-M.xr[0]),M.yr[0]+(380-q.y)/365*(M.yr[1]-M.yr[0]))}
+ focus(id);const T=$('tip');T.hidden=false;T.innerHTML=`<b>${r[0]}</b><br>${r[1]}`;const b=$('cc').getBoundingClientRect(),w=T.offsetWidth,hh=T.offsetHeight;let x=e.clientX-b.left+14,y=e.clientY-b.top+14;if(x+w>b.width-8)x=Math.max(8,e.clientX-b.left-w-14);if(y+hh>b.height-8)y=Math.max(8,e.clientY-b.top-hh-14);T.style.left=x+'px';T.style.top=y+'px'}
+const sv=$('svg');['pointermove','pointerdown'].forEach(n=>sv.addEventListener(n,hover));sv.addEventListener('pointerleave',hide);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#cc'))hide()});
+$('legend').addEventListener('pointerover',e=>{const l=e.target.closest('.lg');if(l)focus(l.dataset.id)});$('legend').addEventListener('pointerleave',()=>focus(null));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.st=0;build();render()});
+document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{S.st=+b.dataset.s;render()});
+build();render();
+</script>
+</body></html>
